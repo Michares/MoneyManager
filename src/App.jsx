@@ -1,120 +1,59 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+
+const transactionsData = [
+  {
+    id: 1,
+    type: "expense",
+    category: "Food",
+    amount: 50000,
+    date: "2026-12-03",
+    note: "Beli Nasi Padang",
+  },
+  {
+    id: 2,
+    type: "expense",
+    category: "Transportation",
+    amount: 25000,
+    date: "2026-12-03",
+    note: "Isi Bensin",
+  },
+  {
+    id: 3,
+    type: "income",
+    category: "Gaji",
+    amount: 4000000,
+    date: "2026-12-03",
+    note: "Gajian dari kerja",
+  }
+];
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [transactions, setTransactions] = useState(transactionsData);
+
+  function calculateTotal(type) {
+    return transactions.filter(item => item.type === type).reduce((red,acc) => red + acc.amount, 0);
+  }
+
+  const totalIncome = calculateTotal("income");
+  const totalExpense = calculateTotal("expense");
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <h1>Aplikasi Pencatatan Uang</h1>
+      <p>Total Pemasukan: Rp {totalIncome.toLocaleString("id-ID")}</p>
+      <p>Total Pengeluaran: Rp {totalExpense.toLocaleString("id-ID")}</p>
+      <p>Total Saldo: Rp {(totalIncome - totalExpense).toLocaleString("id-ID")}</p>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
+      <ul>
+        {transactions.map(item => (
+            <li key={item.id}>
+              <span>{item.category}</span><br/>
+              <span>{item.type === "income"? "+" : "-"} Rp {item.amount.toLocaleString("id-ID")}</span><br/>
+              <span>{item.date}</span><br/>
+              <span>{item.note}</span>
             </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        ))}
+      </ul>
     </>
   )
 }
