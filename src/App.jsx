@@ -31,7 +31,12 @@ function App() {
   const [transactions, setTransactions] = useState(transactionsData);
 
   function calculateTotal(type) {
-    return transactions.filter(item => item.type === type).reduce((red,acc) => red + acc.amount, 0);
+    return transactions.filter(item => item.type === type).reduce((total,item) => total + item.amount, 0);
+  }
+
+  function deleteTransaction(id) {
+    const currentTransactions = transactions.filter(item => item.id !== id);
+    setTransactions(currentTransactions);
   }
 
   const totalIncome = calculateTotal("income");
@@ -50,7 +55,8 @@ function App() {
               <span>{item.category}</span><br/>
               <span>{item.type === "income"? "+" : "-"} Rp {item.amount.toLocaleString("id-ID")}</span><br/>
               <span>{item.date}</span><br/>
-              <span>{item.note}</span>
+              <span>{item.note}</span><br/>
+              <button onClick={() => deleteTransaction(item.id)}>Hapus Data</button>
             </li>
         ))}
       </ul>
