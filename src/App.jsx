@@ -27,8 +27,14 @@ const transactionsData = [
   }
 ];
 
-function App() {
+export default function App() {
   const [transactions, setTransactions] = useState(transactionsData);
+  const [type, setType] = useState("expense");
+  const [category, setCategory] = useState("");
+  const [amount, setAmount] = useState("");
+  const [date, setDate] = useState("");
+  const [note, setNote] = useState("");
+  
 
   function calculateTotal(type) {
     return transactions.filter(item => item.type === type).reduce((total,item) => total + item.amount, 0);
@@ -37,6 +43,10 @@ function App() {
   function deleteTransaction(id) {
     const currentTransactions = transactions.filter(item => item.id !== id);
     setTransactions(currentTransactions);
+  }
+
+  function submitForm() {
+    
   }
 
   const totalIncome = calculateTotal("income");
@@ -48,6 +58,28 @@ function App() {
       <p>Total Pemasukan: Rp {totalIncome.toLocaleString("id-ID")}</p>
       <p>Total Pengeluaran: Rp {totalExpense.toLocaleString("id-ID")}</p>
       <p>Total Saldo: Rp {(totalIncome - totalExpense).toLocaleString("id-ID")}</p>
+
+      <form>
+        <input type="hidden" id="id" name="id" value={transactions.length + 1} />
+        <label htmlFor="fruit-select">Choose a Type: </label>
+        <select
+          id="type"
+          value={type}
+          onChange={(e) => setType(e.target.value)}
+        >
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select><br/>
+        <label for="category">Category: </label>
+        <input type="text" id="category" name="category" value={category} onChange={(e) => setCategory(e.target.value) }/><br/>
+        <label for="amount">Amount: </label>
+        <input type="text" id="amount" name="amount" value={amount} onChange={(e) => setAmount(e.target.value) }/><br/>
+        <label for="date">Date: </label>
+        <input type="date" id="date" name="date" value={date} onChange={(e) => setDate(e.target.value) }/><br/>
+        <label for="note">Note: </label>
+        <input type="text" id="note" name="note" value={note} onChange={(e) => setNote(e.target.value) }/>
+        <button type="submit" onSubmit={submitForm}>Submit</button>
+      </form>
 
       <ul>
         {transactions.map(item => (
@@ -63,5 +95,3 @@ function App() {
     </>
   )
 }
-
-export default App
