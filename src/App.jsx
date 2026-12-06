@@ -45,8 +45,18 @@ export default function App() {
     setTransactions(currentTransactions);
   }
 
-  function submitForm() {
-    
+  function submitForm(e) {
+    e.preventDefault()
+    if(amount <= 0) return;
+    const newData = {
+      id : Date.now(), type, category, amount : Number(amount), date, note
+    }
+    const newTransactions = [...transactions, newData];
+    setTransactions(newTransactions);
+    setCategory("");
+    setAmount("");
+    setDate("");
+    setNote("");
   }
 
   const totalIncome = calculateTotal("income");
@@ -59,9 +69,8 @@ export default function App() {
       <p>Total Pengeluaran: Rp {totalExpense.toLocaleString("id-ID")}</p>
       <p>Total Saldo: Rp {(totalIncome - totalExpense).toLocaleString("id-ID")}</p>
 
-      <form>
-        <input type="hidden" id="id" name="id" value={transactions.length + 1} />
-        <label htmlFor="fruit-select">Choose a Type: </label>
+      <form onSubmit={submitForm}>
+        <label htmlFor="type">Choose a Type: </label>
         <select
           id="type"
           value={type}
@@ -70,15 +79,15 @@ export default function App() {
           <option value="expense">Expense</option>
           <option value="income">Income</option>
         </select><br/>
-        <label for="category">Category: </label>
+        <label htmlFor="category">Category: </label>
         <input type="text" id="category" name="category" value={category} onChange={(e) => setCategory(e.target.value) }/><br/>
-        <label for="amount">Amount: </label>
-        <input type="text" id="amount" name="amount" value={amount} onChange={(e) => setAmount(e.target.value) }/><br/>
-        <label for="date">Date: </label>
-        <input type="date" id="date" name="date" value={date} onChange={(e) => setDate(e.target.value) }/><br/>
-        <label for="note">Note: </label>
+        <label htmlFor="amount">Amount: </label>
+        <input type="number" id="amount" name="amount" value={amount} onChange={(e) => setAmount(e.target.value) }/><br/>
+        <label htmlFor="date">Date: </label>
+        <input type="date" id="date" name="date" value={date} onChange={(e) => setDate(e.target.value) } required/><br/>
+        <label htmlFor="note">Note: </label>
         <input type="text" id="note" name="note" value={note} onChange={(e) => setNote(e.target.value) }/>
-        <button type="submit" onSubmit={submitForm}>Submit</button>
+        <button type="submit">Submit</button>
       </form>
 
       <ul>
