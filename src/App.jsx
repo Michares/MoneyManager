@@ -1,39 +1,19 @@
-import { useState } from 'react';
-
-const transactionsData = [
-  {
-    id: 1,
-    type: "expense",
-    category: "Food",
-    amount: 50000,
-    date: "2026-12-03",
-    note: "Beli Nasi Padang",
-  },
-  {
-    id: 2,
-    type: "expense",
-    category: "Transportation",
-    amount: 25000,
-    date: "2026-12-03",
-    note: "Isi Bensin",
-  },
-  {
-    id: 3,
-    type: "income",
-    category: "Gaji",
-    amount: 4000000,
-    date: "2026-12-03",
-    note: "Gajian dari kerja",
-  }
-];
+import { useState, useEffect } from 'react';
 
 export default function App() {
-  const [transactions, setTransactions] = useState(transactionsData);
+  const [transactions, setTransactions] = useState(() => {
+    const tersimpan = localStorage.getItem("transactions");
+    return tersimpan ? JSON.parse(tersimpan) : [];
+  });
   const [type, setType] = useState("expense");
   const [category, setCategory] = useState("");
   const [amount, setAmount] = useState("");
   const [date, setDate] = useState("");
   const [note, setNote] = useState("");
+
+  useEffect(() => {
+      localStorage.setItem("transactions", JSON.stringify(transactions));
+  }, [transactions]);
   
 
   function calculateTotal(type) {
