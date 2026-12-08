@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Summary from './components/Summary.jsx'
 
 export default function App() {
   const [transactions, setTransactions] = useState(() => {
@@ -42,12 +43,11 @@ export default function App() {
   const totalIncome = calculateTotal("income");
   const totalExpense = calculateTotal("expense");
 
+
   return (
     <>
       <h1>Aplikasi Pencatatan Uang</h1>
-      <p>Total Pemasukan: Rp {totalIncome.toLocaleString("id-ID")}</p>
-      <p>Total Pengeluaran: Rp {totalExpense.toLocaleString("id-ID")}</p>
-      <p>Total Saldo: Rp {(totalIncome - totalExpense).toLocaleString("id-ID")}</p>
+      <Summary totalIncome={totalIncome} totalExpense={totalExpense} />
 
       <form onSubmit={submitForm}>
         <label htmlFor="type">Choose a Type: </label>
