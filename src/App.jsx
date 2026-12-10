@@ -8,6 +8,7 @@ export default function App() {
     const tersimpan = localStorage.getItem("transactions");
     return tersimpan ? JSON.parse(tersimpan) : [];
   });
+  const [editing, setEditing] = useState("");
   
   useEffect(() => {
       localStorage.setItem("transactions", JSON.stringify(transactions));
@@ -28,6 +29,18 @@ export default function App() {
     setTransactions(newTransactions);
   }
 
+  function buttonUpdateTransaction(id){
+    const currentTransaction = transactions.find(item => item.id === id);
+    setEditing(currentTransaction)
+  }
+
+  function updateTransaction(id, dataBaru) {
+    const index = transactions.findIndex((item) => item.id === id);
+    const currentTransactions = transactions.toSpliced(index, 1, dataBaru);
+    setTransactions(currentTransactions);
+    setEditing(null);
+  }
+
   const totalIncome = calculateTotal("income");
   const totalExpense = calculateTotal("expense");
 
@@ -37,9 +50,9 @@ export default function App() {
       <h1>Aplikasi Pencatatan Uang</h1>
       <Summary totalIncome={totalIncome} totalExpense={totalExpense} />
 
-      <TransactionForm onAddTransaction={addTransaction}/>
+      <TransactionForm onAddTransaction={addTransaction} key={editing?.id ?? "baru"} editing={editing} onUpdateTransaction={updateTransaction}/>
 
-      <TransactionList transactions={transactions} onDelete={deleteTransaction}/>
+      <TransactionList transactions={transactions} onDelete={deleteTransaction} buttonUpdateTransaction={buttonUpdateTransaction}/>
     </>
   )
 }

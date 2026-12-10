@@ -1,20 +1,27 @@
 import { useState } from 'react';
 
-export default function TransactionForm({onAddTransaction}){
-    const [type, setType] = useState("expense");
-    const [category, setCategory] = useState("");
-    const [amount, setAmount] = useState("");
-    const [date, setDate] = useState("");
-    const [note, setNote] = useState("");
+export default function TransactionForm({onAddTransaction, editing, onUpdateTransaction}){
+    const [type, setType] = useState(editing?.type ?? "expense");
+    const [category, setCategory] = useState(editing?.category ?? "");
+    const [amount, setAmount] = useState(editing?.amount ?? "");
+    const [date, setDate] = useState(editing?.date ?? "");
+    const [note, setNote] = useState(editing?.note ?? "");
 
     
     function submitForm(e) {
         e.preventDefault()
         if(amount <= 0) return;
-        const newData = {
+        if(editing){
+            const newData = {
+            id : editing.id, type, category, amount : Number(amount), date, note
+            }
+            onUpdateTransaction(editing.id, newData)
+        }else{
+            const newData = {
             id : Date.now(), type, category, amount : Number(amount), date, note
+            }
+            onAddTransaction(newData);
         }
-        onAddTransaction(newData);
         setCategory("");
         setAmount("");
         setDate("");
