@@ -8,7 +8,7 @@ export default function App() {
     const tersimpan = localStorage.getItem("transactions");
     return tersimpan ? JSON.parse(tersimpan) : [];
   });
-  const [editing, setEditing] = useState("");
+  const [editing, setEditing] = useState(null);
   
   useEffect(() => {
       localStorage.setItem("transactions", JSON.stringify(transactions));
@@ -20,6 +20,9 @@ export default function App() {
   }
 
   function deleteTransaction(id) {
+    if(editing?.id === id){
+      setEditing(null);
+    }
     const currentTransactions = transactions.filter(item => item.id !== id);
     setTransactions(currentTransactions);
   }
@@ -35,9 +38,12 @@ export default function App() {
   }
 
   function updateTransaction(id, dataBaru) {
-    const index = transactions.findIndex((item) => item.id === id);
-    const currentTransactions = transactions.toSpliced(index, 1, dataBaru);
+    const currentTransactions = transactions.map(item => item.id === id ? dataBaru : item);
     setTransactions(currentTransactions);
+    setEditing(null);
+  }
+
+  function cancelUpdateTransaction() {
     setEditing(null);
   }
 
@@ -46,13 +52,13 @@ export default function App() {
 
 
   return (
-    <>
-      <h1>Aplikasi Pencatatan Uang</h1>
+    <div className="max-w-md mx-auto p-4">
+      <h1 className='text-4xl py-4'>Aplikasi Pencatatan Uang</h1>
       <Summary totalIncome={totalIncome} totalExpense={totalExpense} />
 
-      <TransactionForm onAddTransaction={addTransaction} key={editing?.id ?? "baru"} editing={editing} onUpdateTransaction={updateTransaction}/>
+      <TransactionForm onAddTransaction={addTransaction} key={editing?.id ?? "baru"} editing={editing} onUpdateTransaction={updateTransaction} onCancelUpdateTransaction={cancelUpdateTransaction}/>
 
-      <TransactionList transactions={transactions} onDelete={deleteTransaction} buttonUpdateTransaction={buttonUpdateTransaction}/>
-    </>
+      <TransactionList transactions={transactions} onDelete={deleteTransaction} buttonUpdateTransaction={buttonUpdateTransaction} />
+    </div>
   )
 }
